@@ -32,6 +32,10 @@ update-inputs lock="flake.lock":
 docs:
     python3 tests/docs.py
 
+# The skills shared through github.com/NireBryce/helen match their lock file; `just helen sync --update` fetches newer ones (network)
+helen command="check" *args:
+    python3 .helen/helen.py {{command}} {{args}}
+
 # Every published graph the tests build against doc/format.schema.json
 schema:
     python3 tests/schema.py
@@ -57,7 +61,7 @@ release-notes:
     python3 tests/release_notes.py notes
 
 # Everything CI runs
-preflight: check errors docs schema bench lint
+preflight: check errors docs helen schema bench lint
 
 # Each example flake's host, evaluated with real nixpkgs and home-manager (network; not in preflight)
 examples:

@@ -163,7 +163,7 @@ through the checks and the test-first loop.
 
 ```sh
 nix develop ./dev        # a shell with just, python3 and the linters
-just preflight           # everything CI runs: flake check, error messages, doc checks, schema, bench, lint
+just preflight           # everything CI runs: flake check, error messages, doc checks, shared skills, schema, bench, lint
 just                     # every recipe
 ```
 

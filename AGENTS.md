@@ -136,6 +136,6 @@ format is a change to both repositories.
 | `new-skill` | writing a skill |
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
-`investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs` and `ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do not edit a copy: `just helen` fails on it. Put what
+`investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`, `docs-sync` and `ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do not edit a copy: `just helen` fails on it. Put what
 is true only here in `.helen/skills/extensions/<name>.md`, which the skill's
 first step reads.

@@ -1,8 +1,9 @@
 {
-  "commit": "cde10a55fe2c5bc347f997945b1d3cd837f20b7308741848e13035cd63a8ae38",
+  "commit": "28df57e1fbe015bdb12a09182298d970fd296e8252298b2f88560f6b4fdaf5b9",
   "files": {
     "helen.py": "db650968303a00a67b7f2ca5f5924c8bd5f4aba85afb5b85662eb6b3209149f8",
     "skills/remote/boyscouting/SKILL.md": "d29750ca27817fb67c348ad7f0e883136d3800199d2b96833f8ac9d72e865ded",
+    "skills/remote/docs-sync/SKILL.md": "21e8d2c34270781852480163eb1536b35b12ee8bb47c8c9f327b21bb392304b4",
     "skills/remote/explain-tricky-code/SKILL.md": "71f28d077bd02705bb75283790399d8264bd0e5f7d1db4e45aab1d36adca0eac",
     "skills/remote/fact-hygiene/SKILL.md": "88d98a380481b237b4be11da1778f602b71b328be85601197d23892498948180",
     "skills/remote/git-archaeology/SKILL.md": "5f3855988ace808e3b8bb84159852c22694121c2e6997f0fff964577c9bfc9f1",

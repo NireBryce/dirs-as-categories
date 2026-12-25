@@ -2,7 +2,7 @@
 
 - Branch from `origin/main`, where work lands (skill `ship`).
   `.helen/config.toml` sets it, so leave `<base>` out. Name the branch as
-  skill `ship`, step 1, says.
+  skill `ship`, step 3, says.
 - Pass `--root <scratch>` with the session's scratch directory. Without it the
   worktree goes to `/tmp`. Git does not ignore `.claude/worktrees/` here, so do
   not put one there.

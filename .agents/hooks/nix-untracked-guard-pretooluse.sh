@@ -23,7 +23,7 @@ if ! command -v jq >/dev/null 2>&1; then
     exit 0
 fi
 
-recipes="check preflight"
+recipes="check preflight schema expected-diff expected-accept update-inputs"
 input=$(cat)
 command=$(jq -r '.tool_input.command // empty' <<<"$input")
 

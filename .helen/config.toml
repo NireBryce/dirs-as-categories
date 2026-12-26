@@ -95,10 +95,10 @@ links = """
 [hooks]
 scripts = ["git-guard", "nix-untracked"]
 
-# Only the recipes that Nix runs on the git tree. `errors`, `bench` and `examples` use
-# `path:`, which reads files that git does not track too.
+# The recipes that evaluate the git tree. `errors`, `bench` and `examples` use `path:`,
+# which reads files that git does not track too.
 [hooks.nix-untracked]
-recipes = "check preflight"
+recipes = "check preflight schema expected-diff expected-accept update-inputs"
 
 [rules]
 topics = ["nix", "scripts"]

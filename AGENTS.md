@@ -29,7 +29,8 @@ fills `flake.modules.<class>.<name>`. It also publishes what it built as
   an agent never does.
 - **Branching work happens in its own worktree** (skill `use-a-worktree`).
 - **`git add` before `nix eval` or `nix flake check`**: flakes ignore
-  untracked files, so a new fixture silently doesn't exist.
+  untracked files, so a new fixture silently doesn't exist. In Claude Code
+  the hook `nix-untracked` warns about it.
 - **`nix/scan.nix` stays close to linear in the tree's size**: a lookup
   repeated per file is a set (`setOf`), not a search (`elem`, `filter`,
   `lib.unique`); `just bench` fails otherwise (issue 6).
@@ -88,7 +89,7 @@ nix develop ./dev    # a shell with just, python3, the linters and scanners, nix
 | `doc/` | the exact rules (`convention.md`) and format (`format.md`); `style.md` for all docs |
 | `wiki/` | guides: `using-the-flake.md`; `agents-lessons-learned.md` for agents; `styleguide.md` before adding a page |
 | `.helen/` | what is shared with other repositories through [helen](https://github.com/NireBryce/helen): `config.toml` lists the skills, and has a table each for `actions`, `templates`, `hooks` and `rules`; `skills/extensions/` holds what is true only here |
-| `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard and what runs it in Claude Code (it needs `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script. helen writes all but this repository's own skills |
+| `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard, the warning about untracked `.nix` files, and what runs them in Claude Code (they need `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script. helen writes all but this repository's own skills |
 | `dev/` | the development shell's own flake (kept out of the main flake's inputs) |
 | `CONTRIBUTING.md` | where a person starts: issues, the contributor wiki page, the code guide |
 | `CHANGELOG.md` | what changed for users, and what breaks; `Unreleased`, then each release |
@@ -135,11 +136,13 @@ format is a change to both repositories.
 | `trim-docs` | tightening prose |
 | `plain-prose` | text that is easy to read: before you commit what you wrote, or when asked to rewrite |
 | `new-skill` | writing a skill |
+| `guards-without-hooks` | asking the guard hooks about a command, in a program that does not run them |
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
 `investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`,
-`plain-prose`, `docs-sync` and `ship` are links to copies of helen's skills in
-`.helen/skills/remote/`. Do not edit a copy: `just helen` fails on it. Put what
+`plain-prose`, `docs-sync`, `guards-without-hooks` and `ship` are links to
+copies of helen's skills in `.helen/skills/remote/`. Do not edit a copy:
+`just helen` fails on it. Put what
 is true only here in `.helen/skills/extensions/<name>.md`, which the skill's
 first step reads.
 

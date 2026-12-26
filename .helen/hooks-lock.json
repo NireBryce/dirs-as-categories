@@ -1,10 +1,14 @@
 {
   "source": "helen",
-  "commit": "28fad7beba54f354a6650663fb959a0574102e4eb5f1253d6c293ff7f5db787d",
+  "commit": "9f31a174b0b89871abcaf894196260bc1e394b3b88f126d5defb9602e4cced93",
   "config": {
     "scripts": [
-      "git-guard"
-    ]
+      "git-guard",
+      "nix-untracked"
+    ],
+    "nix-untracked": {
+      "recipes": "check preflight"
+    }
   },
   "pins": {},
   "runs": {
@@ -16,11 +20,19 @@
       ]
     ],
     ".agents/hooks/heredoc_data.py": [],
-    ".agents/hooks/shell_vars.py": []
+    ".agents/hooks/shell_vars.py": [],
+    ".agents/hooks/nix-untracked-guard-pretooluse.sh": [
+      [
+        "PreToolUse",
+        "Bash",
+        30
+      ]
+    ]
   },
   "files": {
     ".agents/hooks/git-guard-pretooluse.sh": "408833bbb13cd349a8967605763f9a5c61b723ed6b890b243ba119f857adb5ef",
     ".agents/hooks/heredoc_data.py": "d4c2669365a61e48a42a7392529adfe1da46e2f1d9a2e6f221e5bdaa440a0b46",
-    ".agents/hooks/shell_vars.py": "645c9935c3d2c8850bf8bfb436087c65b8ff466a92be2b3d250f194c5c193048"
+    ".agents/hooks/shell_vars.py": "645c9935c3d2c8850bf8bfb436087c65b8ff466a92be2b3d250f194c5c193048",
+    ".agents/hooks/nix-untracked-guard-pretooluse.sh": "720af589b7f71df7941a67a7073ae8dea78d84af17866400098223b930058422"
   }
 }

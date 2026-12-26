@@ -43,6 +43,20 @@ jobs:
           git diff --stat flake.lock
       - name: just check errors docs schema, at the oldest inputs
         run: nix develop ./dev --command just check errors docs schema
+  lessons:
+    # Each lesson has an entry, an article and a Home that exists, and each
+    # cited number has a lesson (.agents/factcheck).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - run: pip install git+https://github.com/NireBryce/factcheck@2e248ed8d8df511c88ad974672b7aed404cff2e9
+      - run: factcheck lessons-index
+      - run: factcheck lesson-refs
   changelog:
     # A change to nix/*.nix changes what users get, so it says so in CHANGELOG.md.
     if: github.event_name == 'pull_request'

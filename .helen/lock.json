@@ -1,13 +1,15 @@
 {
-  "commit": "19ebee0e790ecb9257d45473d36a390071a59c22ae59b872688892153df2ecab",
+  "commit": "9f31a174b0b89871abcaf894196260bc1e394b3b88f126d5defb9602e4cced93",
   "files": {
-    "helen.py": "793da7be3c5951bb383e186b9388cf08853091d9431e9390bec8eac08c81aa7d",
+    "helen.py": "1300bc68d387ee59aeafa963aeb1e6d14aa84aff93c1d8cc861fdfa9dc884efe",
     "skills/remote/boyscouting/SKILL.md": "d29750ca27817fb67c348ad7f0e883136d3800199d2b96833f8ac9d72e865ded",
     "skills/remote/docs-sync/SKILL.md": "21e8d2c34270781852480163eb1536b35b12ee8bb47c8c9f327b21bb392304b4",
     "skills/remote/explain-tricky-code/SKILL.md": "71f28d077bd02705bb75283790399d8264bd0e5f7d1db4e45aab1d36adca0eac",
     "skills/remote/fact-hygiene/SKILL.md": "88d98a380481b237b4be11da1778f602b71b328be85601197d23892498948180",
     "skills/remote/git-archaeology/SKILL.md": "5f3855988ace808e3b8bb84159852c22694121c2e6997f0fff964577c9bfc9f1",
     "skills/remote/git-archaeology/scripts/find_change.py": "01b2dcb4fc29f69f48ab9330dfd8841e2f4583b51fe46049924f80ab87c5a816",
+    "skills/remote/guards-without-hooks/SKILL.md": "e6f28fcb56d97f5ab1929ba39b23a947e2f4add0bd4b0a59a7f80c8bc430e4da",
+    "skills/remote/guards-without-hooks/scripts/guard_check.py": "3860435ff326469a6ce6dc7caac0886ce84a01912d5d7ef21431e32478ba3794",
     "skills/remote/investigate-bug/SKILL.md": "3e3354b30cd27d38de74767822d25b191e52da7727a810c9cf4983ba026d49d2",
     "skills/remote/investigate-bug/scripts/find_records.py": "0bbaa5bdd3b9a4922bc7c0cb42c857321cbb2642b2ecfefd1637cb7ab47388c0",
     "skills/remote/plain-prose/SKILL.md": "6fe9ec855b351095c4765c0734fe3ae44cf1dde436002b231704bfb5ecc01daf",

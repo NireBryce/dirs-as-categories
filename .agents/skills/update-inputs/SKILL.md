@@ -21,8 +21,12 @@ this repository only, with Contents and Pull requests read and write. helen
 writes the workflow, from `.helen/config.toml`. The
 weekly `upstream` workflow (Sundays) already ran the fixtures and example flakes against
 the newest inputs, so a red `upstream` issue is the first sign an update
-will break something. This skill covers reviewing such a PR and bumping by
-hand.
+will break something.
+
+Each PR merges by itself once the required checks pass (since 2026-12-26), so
+nobody has read it. One that fails stays open: a lock PR that is open the next
+day needs this skill. Use the skill too for bumping by hand, and for a look back
+at what a merged PR moved.
 
 ## Two lock files, two commits
 
@@ -46,8 +50,8 @@ read the diff and run `just preflight`.
    anything about file filtering (`pipeTo`, `_` paths), module arguments,
    `flake.modules` or `flakeModules.modules`. Say what you read, or that
    you didn't.
-2. **`just preflight`**, then `just expected-diff`: an input update should
-   move nothing. Explain any difference as a finding; never accept it.
+2. **`just preflight`**, then `just expected-diff`, which CI does not run: an
+   input update should move nothing. Explain any difference as a finding; never accept it.
 3. **Check that the `lib` functions `nix/` uses still exist**:
    `nix/README.md`'s tables list them.
 4. **Check that a template host still evaluates** when flake-parts or

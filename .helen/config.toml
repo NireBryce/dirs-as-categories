@@ -29,8 +29,11 @@ workflows = ["update-flake-lock"]
 base = "main"
 flakes = [".", "dev"]
 issue-title = "update-flake-lock: weekly lock PRs need attention"
+# The user, 2026-12-26: lock PRs merge without a person (issue 60). GitHub waits
+# for the checks that the protection of `main` requires.
+auto-merge = true
 review = """
-Review with skill `update-inputs`: read what changed upstream between the old and new revisions in the lock diff, and confirm `check` went green. An input update should move nothing, so `just expected-diff` must show no difference. Merge through skill `ship`; close unmerged if the timing is wrong."""
+The required checks cover the fixtures, the errors and the oldest supported inputs. They do not cover `just expected-diff` or the example hosts: skill `update-inputs` has those. To hold an update back, turn off auto-merge on this PR before the checks pass."""
 
 [templates]
 files = ["pull-request", "bug-report", "issue-config"]

@@ -1,4 +1,4 @@
-# 11. The sandbox pushes only its own branch
+# 11. A cloud session cannot push a tag or delete a branch
 _Last modified: 2026-12-26_
 
 On 2026-10-23, after the `v0.3.0` pull request merged, `git push origin
@@ -11,9 +11,11 @@ neither reached GitHub. Pushing the tag by its full name,
 error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
 ```
 
-The session's git proxy accepts pushes to the session's own branch and
-nothing else, `gh` has no valid login there, and the GitHub tools can't
-make a tag. So `.github/workflows/release.yml` tags each release when its
-pull request merges (skill `release`). After any push other than the
-session's branch, confirm it with `git ls-remote origin <ref>` before
-saying it happened.
+The session's git proxy "rejects branch deletions and pushes of anything
+other than a branch, such as a tag", as [Claude Code's
+documentation](https://code.claude.com/docs/en/cloud-environments) says. It
+accepts a push to any branch, unless GitHub protects it. `gh` had no valid
+login there, and the GitHub tools can't make a tag. So
+`.github/workflows/release.yml` tags each release when its pull request
+merges (skill `release`). After such a push, confirm it with
+`git ls-remote origin <ref>` before saying it happened.

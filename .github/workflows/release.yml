@@ -8,7 +8,7 @@
 # other push finds the newest version tagged and stops there. main takes
 # only pull requests whose checks pass, so the commit it tags passed CI.
 #
-# The job exists because an agent's sandbox can push only its own branch,
+# The job exists because an agent's sandbox can push only branches,
 # never a tag; GITHUB_TOKEN can. A tag made with GITHUB_TOKEN starts no
 # other workflow, and none here runs on tags. The job never moves a tag:
 # a version that is tagged is left alone.

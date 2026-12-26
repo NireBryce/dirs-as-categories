@@ -5,6 +5,9 @@
 # The token is not GITHUB_TOKEN, because a pull request that GITHUB_TOKEN opens
 # starts no workflow, so its required checks never report. The jobs' own
 # GITHUB_TOKEN only reads, and the last job can write issues.
+#
+# Each pull request merges by itself once its required checks pass. Nobody reads
+# the update first, so it is as safe as those checks.
 name: update-flake-lock
 
 on:
@@ -94,7 +97,20 @@ jobs:
             {{ env.GIT_COMMIT_MESSAGE }}
             ```
 
-            Review with skill `update-inputs`: read what changed upstream between the old and new revisions in the lock diff, and confirm `check` went green. An input update should move nothing, so `just expected-diff` must show no difference. Merge through skill `ship`; close unmerged if the timing is wrong.
+            The required checks cover the fixtures, the errors and the oldest supported inputs. They do not cover `just expected-diff` or the example hosts: skill `update-inputs` has those. To hold an update back, turn off auto-merge on this PR before the checks pass.
+
+            It merges by itself once its required checks pass.
+      - name: Merge it once its checks pass
+        if: ${{ steps.update.outputs.pull-request-number && steps.update.outputs.pull-request-operation != 'closed' }}
+        env:
+          GH_TOKEN: ${{ secrets.FLAKE_LOCK_TOKEN }}
+          PR: ${{ steps.update.outputs.pull-request-number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Only this pull request, at the commit that it has now.
+          head="$(gh pr view "${PR}" --repo "${REPO}" --json headRefOid --jq .headRefOid)"
+          gh pr merge "${PR}" --repo "${REPO}" --auto --rebase --match-head-commit "${head}"
 
   # A failed scheduled run only sends an email, so say it in an issue too. It uses
   # one issue again and again, with GITHUB_TOKEN.

@@ -1,5 +1,5 @@
 # Wiki style guide (mainly for agents)
-_Last modified: 2026-10-17_
+_Last modified: 2026-12-26_
 
 This page describes how the wiki is organised and written. The rest of the
 docs follow [`../doc/style.md`](../doc/style.md); this page adds what is
@@ -56,7 +56,9 @@ which copy is right.
   `using-the-flake.md`, `migrating-from-handwritten-names.md`.
 - Keep pages one level deep (`wiki/*.md`). Add a subdirectory only when a
   single topic has grown several pages of its own, and give the
-  subdirectory its own `00-INDEX.md`.
+  subdirectory its own `00-INDEX.md`. The articles of
+  [the lessons page](agents-lessons-learned.md) are in a subdirectory without
+  one, because that page is their index.
 - Before creating a page, check whether the subject belongs as a section of
   an existing page.
 

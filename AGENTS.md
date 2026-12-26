@@ -41,7 +41,8 @@ fills `flake.modules.<class>.<name>`. It also publishes what it built as
   so explicitly (skill `propose-issue`).
 - **Write down what surprised you** about Nix, flake-parts or the inputs
   before ending a task, unasked (skill `record-a-lesson`); read
-  `wiki/agents-lessons-learned.md` before probing or fetching inputs.
+  `wiki/agents-lessons-learned.md`, the group for your work, before probing or
+  fetching inputs. Cite a lesson by its number, such as `§3`.
 - **Say which rung you reached**: evaluates, `nix flake check` passes, CI
   is green. Never more than you saw.
 - **A change that makes a doc stale fixes it in the same change** (skill
@@ -87,7 +88,7 @@ nix develop ./dev    # a shell with just, python3, the linters and scanners, nix
 | `tests/` | fixtures, expected results, and the scripts behind `just errors`, `docs`, `expected-*`, `new-error` |
 | `example-flake/` | three example flakes, `default`, `home-manager` and `multi-host`, to read, evaluate and draw (not configurations to switch to, and not `nix flake init` templates); their trees are checked by `just check`, and `just examples` evaluates the hosts each one builds |
 | `doc/` | the exact rules (`convention.md`) and format (`format.md`); `style.md` for all docs |
-| `wiki/` | guides: `using-the-flake.md`; `agents-lessons-learned.md` for agents; `styleguide.md` before adding a page |
+| `wiki/` | guides: `using-the-flake.md`; `agents-lessons-learned.md` for agents, with an article for each lesson in the folder of that name; `styleguide.md` before adding a page |
 | `.helen/` | what is shared with other repositories through [helen](https://github.com/NireBryce/helen): `config.toml` lists the skills, and has a table each for `actions`, `templates`, `hooks` and `rules`; `skills/extensions/` holds what is true only here |
 | `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard, the warning about untracked `.nix` files, and what runs them in Claude Code (they need `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script. helen writes all but this repository's own skills |
 | `dev/` | the development shell's own flake (kept out of the main flake's inputs) |
@@ -140,11 +141,10 @@ format is a change to both repositories.
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
 `investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`,
-`plain-prose`, `docs-sync`, `guards-without-hooks` and `ship` are links to
-copies of helen's skills in `.helen/skills/remote/`. Do not edit a copy:
-`just helen` fails on it. Put what
-is true only here in `.helen/skills/extensions/<name>.md`, which the skill's
-first step reads.
+`plain-prose`, `docs-sync`, `guards-without-hooks`, `record-a-lesson` and
+`ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do
+not edit a copy: `just helen` fails on it. Put what is true only here in
+`.helen/skills/extensions/<name>.md`, which the skill's first step reads.
 
 `just helen` also fails on an edit to a file that `.helen/*-lock.json` lists.
 Change `.helen/config.toml`, run `just helen <table> compare`, and then `just

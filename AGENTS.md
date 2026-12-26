@@ -141,11 +141,10 @@ format is a change to both repositories.
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
 `investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`,
-`plain-prose`, `docs-sync`, `guards-without-hooks` and `ship` are links to
-copies of helen's skills in `.helen/skills/remote/`. Do not edit a copy:
-`just helen` fails on it. Put what
-is true only here in `.helen/skills/extensions/<name>.md`, which the skill's
-first step reads.
+`plain-prose`, `docs-sync`, `guards-without-hooks`, `record-a-lesson` and
+`ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do
+not edit a copy: `just helen` fails on it. Put what is true only here in
+`.helen/skills/extensions/<name>.md`, which the skill's first step reads.
 
 `just helen` also fails on an edit to a file that `.helen/*-lock.json` lists.
 Change `.helen/config.toml`, run `just helen <table> compare`, and then `just

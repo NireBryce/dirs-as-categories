@@ -1,0 +1,40 @@
+{
+  "source": "helen",
+  "commit": "036c7a7d7afa9084178d96395fb7e7ca59e374671ae97c1217e1626a30f977c7",
+  "config": {
+    "files": [
+      "pull-request",
+      "bug-report",
+      "issue-config"
+    ],
+    "pull-request": {
+      "verified": "`just preflight` and the CHANGELOG job run in CI. This section is for\nwhat CI can't see: a check broken on purpose, a template host evaluated\nwith real nixpkgs, `just expected-diff` read line by line.",
+      "breaks": "What a flake using dirs-as-categories has to change, as written in\nCHANGELOG.md under Unreleased > Breaks. \"Nothing\" if nothing."
+    },
+    "bug-report": {
+      "description": "dirs-as-categories stops with a wrong or confusing error, or builds something other than what the rules say.",
+      "stages": [
+        "evaluation stops with a dirs-as-categories error",
+        "evaluation stops with another error (NixOS, Home Manager, flake-parts, Nix)",
+        "it evaluates, but a module is missing, extra, or applied twice",
+        "it builds, but the result is wrong",
+        "the docs are wrong (nothing was run)"
+      ],
+      "stages-note": "Say what you saw: an evaluation, a build or a run. They are different claims.",
+      "what": "Actual behaviour, expected behaviour, and the command that shows it. If a rule in doc/convention.md says otherwise, quote it.",
+      "output": "The whole error, to the bottom -- Nix prints the innermost cause last. Add `--show-trace` if the cause isn't named. Remove private values before posting; a trace can print them.",
+      "search": "What you searched for in the issues and the wiki's \"When evaluation stops\" table, or \"nothing found\".",
+      "fields": "- type: input\n  id: revision\n  attributes:\n    label: dirs-as-categories revision\n    description: The tag or commit your flake.lock pins -- `nix flake metadata --json | jq -r '.locks.nodes.\"dirs-as-categories\".locked.rev'`.\n  validations:\n    required: true\n- type: input\n  id: nix\n  attributes:\n    label: Nix version\n    description: The output of `nix --version`.\n  validations:\n    required: true",
+      "more-fields": "- type: textarea\n  id: tree\n  attributes:\n    label: The modules tree\n    description: The output of `find modules -name '*.nix' | sort`, and the contents of the files involved. Rename anything private, and remove passwords, password hashes, keys and tokens; generic names (`laptop`, `base`) are fine.\n    render: text"
+    },
+    "issue-config": {
+      "links": "- name: \"When evaluation stops: every error and its fix\"\n  url: https://github.com/NireBryce/dirs-as-categories/blob/main/wiki/using-the-flake.md#when-evaluation-stops\n  about: Each dirs-as-categories error message, and what to change.\n- name: The rules\n  url: https://github.com/NireBryce/dirs-as-categories/blob/main/doc/convention.md\n  about: Every rule dirs-as-categories applies -- check whether one already covers it."
+    }
+  },
+  "pins": {},
+  "files": {
+    ".github/ISSUE_TEMPLATE/bug_report.yml": "79250fb30e4b6ea1e13291f48d959cd543fd0f1eca2512951e64c5e163035286",
+    ".github/ISSUE_TEMPLATE/config.yml": "03169f889be1aa73b784496fc0489becb6eaef33912ebf137e5ced0aebc19103",
+    ".github/PULL_REQUEST_TEMPLATE.md": "a9b175a1f572c377287c119d5f9461750ce7547aeb4e8de52a69779a0c4025ef"
+  }
+}

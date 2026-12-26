@@ -16,7 +16,9 @@ inputs at the latest.
 ## Where updates come from
 
 `.github/workflows/update-flake-lock.yml` opens one PR per lock file every
-Monday (it needs the `FLAKE_LOCK_TOKEN` secret; its header says how). The
+Monday. It needs the Actions secret `FLAKE_LOCK_TOKEN`: a fine-grained token for
+this repository only, with Contents and Pull requests read and write. helen
+writes the workflow, from `.helen/config.toml`. The
 weekly `upstream` workflow (Sundays) already ran the fixtures and example flakes against
 the newest inputs, so a red `upstream` issue is the first sign an update
 will break something. This skill covers reviewing such a PR and bumping by

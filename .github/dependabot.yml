@@ -1,11 +1,13 @@
 # Keeps the Actions in .github/workflows current: one PR a week, grouped.
 # Dependabot can't update flake inputs; update-flake-lock.yml does that.
-# It does bump SHA-pinned actions (update-flake-lock.yml's), keeping the
-# date comment beside each pin stale: correct the comment in the PR.
+# helen writes update-flake-lock.yml, the versions of its actions too, and
+# `just helen` fails on an edit to it.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    exclude-paths:
+      - .github/workflows/update-flake-lock.yml
     schedule:
       interval: weekly
       day: monday

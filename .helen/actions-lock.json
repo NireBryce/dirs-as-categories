@@ -1,0 +1,56 @@
+{
+  "source": "helen",
+  "commit": "036c7a7d7afa9084178d96395fb7e7ca59e374671ae97c1217e1626a30f977c7",
+  "config": {
+    "pins": false,
+    "workflows": [
+      "update-flake-lock"
+    ],
+    "update-flake-lock": {
+      "base": "main",
+      "flakes": [
+        ".",
+        "dev"
+      ],
+      "issue-title": "update-flake-lock: weekly lock PRs need attention",
+      "review": "Review with skill `update-inputs`: read what changed upstream between the old and new revisions in the lock diff, and confirm `check` went green. An input update should move nothing, so `just expected-diff` must show no difference. Merge through skill `ship`; close unmerged if the timing is wrong."
+    }
+  },
+  "pins": {
+    "actions/checkout": [
+      "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "v7.0.1"
+    ],
+    "actions/setup-python": [
+      "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "v7.1.0"
+    ],
+    "actions/configure-pages": [
+      "983d7736d9b0ae728b81ab479565c72886d7745b",
+      "v5.0.0"
+    ],
+    "actions/upload-pages-artifact": [
+      "56afc609e74202658d3ffba0e8f6dda462b719fa",
+      "v3.0.1"
+    ],
+    "actions/deploy-pages": [
+      "d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e",
+      "v4.0.5"
+    ],
+    "cachix/install-nix-action": [
+      "3dc140bfc76c49fbd4dd958429132e3746bcb086",
+      "v31.11.5"
+    ],
+    "DeterminateSystems/nix-installer-action": [
+      "2559b44fed7d4fc978e8dd0e379661afb8b73590",
+      "2026-11-16"
+    ],
+    "DeterminateSystems/update-flake-lock": [
+      "a6b01882e9290a55d390f352ff11664ceea1661a",
+      "2026-11-04"
+    ]
+  },
+  "files": {
+    ".github/workflows/update-flake-lock.yml": "f3d72535807c38dfbc176594b98c3d0ff4e35ea8eafa050ab16d8ba222a37205"
+  }
+}

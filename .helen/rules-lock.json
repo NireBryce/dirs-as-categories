@@ -1,0 +1,15 @@
+{
+  "source": "helen",
+  "commit": "036c7a7d7afa9084178d96395fb7e7ca59e374671ae97c1217e1626a30f977c7",
+  "config": {
+    "topics": [
+      "nix",
+      "scripts"
+    ]
+  },
+  "pins": {},
+  "files": {
+    ".agents/rules/helen/nix.md": "29860812347f55877e5e90a759e9aa6e43629e90774262f04aa0ea4c6ea9b21a",
+    ".agents/rules/helen/scripts.md": "45b842f97d28dd7c62447b6c5ed7340eb9080da68751e0bda838a0f0b8473d38"
+  }
+}

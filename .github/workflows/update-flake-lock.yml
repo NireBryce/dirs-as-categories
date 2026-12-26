@@ -1,49 +1,27 @@
-# Weekly flake.lock update PRs (DeterminateSystems/update-flake-lock),
-# adapted from NireBryce/nixos-configs on 2026-10-17. One PR per lock file
-# (skill `update-inputs`): flake.lock decides what the tests run against,
-# dev/flake.lock only which tools `nix develop ./dev` has, so a failure
-# points at one. A person reviews each PR; nothing auto-merges. Review the
-# lock diff and merge through skill `ship`.
+# Written by `helen.py actions sync` from helen, by [actions] in helen's
+# config.toml. Change it there: `helen.py check` fails on an edit here.
+# Opens one pull request for each flake.lock when its inputs have updates.
 #
-# NEEDS the repo secret `FLAKE_LOCK_TOKEN`: a fine-grained personal access
-# token scoped to this repository with `Contents: read/write` and
-# `Pull requests: read/write`. Not GITHUB_TOKEN: a PR opened with
-# GITHUB_TOKEN doesn't trigger this repository's `check` workflow, and
-# opening one at all needs the repo setting "Allow GitHub Actions to create
-# and approve pull requests", which also lets workflows approve PRs.
-# Until the secret exists, each run fails at the preflight step and says
-# so on one issue.
-#
-# Every action is pinned by full SHA, because the update job hands them
-# the token: actions/checkout at the release beside it, the others at
-# their repository's main branch on the date beside it. Dependabot
-# proposes newer pins; check that each is on that repository's main
-# branch (or a release), and correct the date, which Dependabot doesn't.
-#
-# Each job gets only the permissions it uses. The update job opens its PR
-# with FLAKE_LOCK_TOKEN, so its GITHUB_TOKEN only reads.
-
+# The token is not GITHUB_TOKEN, because a pull request that GITHUB_TOKEN opens
+# starts no workflow, so its required checks never report. The jobs' own
+# GITHUB_TOKEN only reads, and the last job can write issues.
 name: update-flake-lock
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 9 * * 1' # Mondays 09:17 UTC
+    - cron: '17 9 * * 1' # UTC
 
 permissions: {}
 
 jobs:
-  # Fail fast and legibly on a missing, revoked or expiring token, before
-  # spending a Nix install on a run that can't open a PR.
-  preflight:
+  token:
     runs-on: ubuntu-latest
-    permissions: {}
     outputs:
       state: ${{ steps.token.outputs.state }}
-      days: ${{ steps.token.outputs.days }}
       expiry: ${{ steps.token.outputs.expiry }}
     steps:
-      - name: Check FLAKE_LOCK_TOKEN
+      - name: Check that the token works, and when it expires
         id: token
         env:
           TOKEN: ${{ secrets.FLAKE_LOCK_TOKEN }}
@@ -51,87 +29,78 @@ jobs:
         run: |
           set -uo pipefail
           if [[ -z "${TOKEN}" ]]; then
-            echo "::error title=FLAKE_LOCK_TOKEN missing::Create a fine-grained token scoped to ${REPO} with Contents and Pull requests read/write, and add it as the Actions secret FLAKE_LOCK_TOKEN. See this workflow's header."
+            echo "::error title=FLAKE_LOCK_TOKEN is missing::Add it as an Actions secret: a fine-grained token for ${REPO} with Contents and Pull requests read and write."
             echo "state=missing" >> "${GITHUB_OUTPUT}"
             exit 1
           fi
-          # A public repository answers any live token, so this shows the
-          # token is neither expired nor revoked -- not that it can still
-          # write here. A token that lost its scope fails at the update job.
+          # A public repository answers every live token, so this does not show
+          # that the token can write here.
           headers="$(curl -sS -D - -o /dev/null -H "Authorization: Bearer ${TOKEN}" \
             -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${REPO}")"
           status="$(printf '%s' "${headers}" | awk '/^HTTP/{code=$2} END{print code}')"
           if [[ "${status}" != "200" ]]; then
-            echo "::error title=FLAKE_LOCK_TOKEN rejected::GitHub answered HTTP ${status} for ${REPO}: the token is expired or revoked."
-            echo "state=invalid" >> "${GITHUB_OUTPUT}"
+            echo "::error title=FLAKE_LOCK_TOKEN was refused::GitHub answered HTTP ${status}. It has expired or was revoked."
+            echo "state=refused" >> "${GITHUB_OUTPUT}"
             exit 1
           fi
-          # Present only for a token with an expiry; absent means "can't tell".
           expiry="$(printf '%s' "${headers}" | tr -d '\r' \
             | awk -F': ' 'tolower($1)=="github-authentication-token-expiration"{print $2}')"
-          if [[ -z "${expiry}" ]] || ! then_ts="$(date -u -d "${expiry}" +%s 2>/dev/null)"; then
-            echo "::notice title=Token expiry unknown::FLAKE_LOCK_TOKEN works; this run can't tell when it lapses."
+          # GitHub names no date for a token that does not expire.
+          if [[ -z "${expiry}" ]] || ! until="$(date -u -d "${expiry}" +%s 2>/dev/null)"; then
+            echo "::notice title=FLAKE_LOCK_TOKEN has no known expiry::It works, and this run cannot tell when it stops."
             echo "state=ok" >> "${GITHUB_OUTPUT}"
             exit 0
           fi
-          days=$(( (then_ts - $(date -u +%s)) / 86400 ))
+          days=$(( (until - $(date -u +%s)) / 86400 ))
           echo "FLAKE_LOCK_TOKEN expires ${expiry} (${days} days)"
-          echo "days=${days}" >> "${GITHUB_OUTPUT}"
           echo "expiry=${expiry}" >> "${GITHUB_OUTPUT}"
-          # Weekly runs: 30 days gives four chances to notice.
+          # A weekly run has four chances to say it in 30 days.
           if (( days <= 30 )); then
-            echo "::warning title=FLAKE_LOCK_TOKEN expires in ${days} days::Replace it before ${expiry}."
+            echo "::warning title=FLAKE_LOCK_TOKEN expires in ${days} days::Replace it before ${expiry}, or the updates stop."
             echo "state=expiring" >> "${GITHUB_OUTPUT}"
           else
             echo "state=ok" >> "${GITHUB_OUTPUT}"
           fi
 
   update:
-    needs: preflight
+    needs: token
     runs-on: ubuntu-latest
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - dir: .
-            branch: update-flake-lock
-            title: "chore: update flake.lock"
-          - dir: dev
-            branch: update-dev-flake-lock
-            title: "chore: update dev/flake.lock"
+        flake: [".", "dev"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        # The PR is opened with FLAKE_LOCK_TOKEN (the update-flake-lock
-        # action pushes and calls the API with its `token` input), so the
-        # checkout's GITHUB_TOKEN never needs to reach git.
         with:
+          ref: 'main'
           persist-credentials: false
       - uses: DeterminateSystems/nix-installer-action@2559b44fed7d4fc978e8dd0e379661afb8b73590 # 2026-11-16
       - uses: DeterminateSystems/update-flake-lock@a6b01882e9290a55d390f352ff11664ceea1661a # 2026-11-04
+        id: update
         with:
           token: ${{ secrets.FLAKE_LOCK_TOKEN }}
-          base: main
-          branch: ${{ matrix.branch }}
-          path-to-flake-dir: ${{ matrix.dir }}
-          pr-title: ${{ matrix.title }}
+          base: 'main'
+          # With one flake the name is the setting. With more, each but the one at
+          # the top of the repository adds its directory.
+          branch: update-flake-lock${{ strategy.job-total > 1 && matrix.flake != '.' && format('-{0}', matrix.flake) || '' }}
+          path-to-flake-dir: ${{ matrix.flake }}
+          pr-title: "chore: update ${{ strategy.job-total > 1 && matrix.flake != '.' && format('{0}/', matrix.flake) || '' }}flake.lock"
           pr-body: |
-            Automated weekly `nix flake update` of `${{ matrix.dir }}/flake.lock`.
+            `nix flake update` of `${{ matrix.flake }}/flake.lock`, made by the workflow `update-flake-lock`.
 
-            Review with skill `update-inputs`: read what changed upstream
-            between the old and new revisions in the lock diff, and confirm
-            `check` went green. An input update should move nothing, so
-            `just expected-diff` must show no difference. Merge through
-            skill `ship`; close unmerged if the timing is wrong.
+            ```
+            {{ env.GIT_COMMIT_MESSAGE }}
+            ```
 
-  # A red scheduled run only emails the owner. Any failure, or a token
-  # inside 30 days of expiry, also lands on one reused issue. This job
-  # uses GITHUB_TOKEN, which can file issues, and files only in this
-  # repository.
+            Review with skill `update-inputs`: read what changed upstream between the old and new revisions in the lock diff, and confirm `check` went green. An input update should move nothing, so `just expected-diff` must show no difference. Merge through skill `ship`; close unmerged if the timing is wrong.
+
+  # A failed scheduled run only sends an email, so say it in an issue too. It uses
+  # one issue again and again, with GITHUB_TOKEN.
   notice:
-    needs: [preflight, update]
-    if: ${{ always() && (contains(needs.*.result, 'failure') || needs.preflight.outputs.state == 'expiring') }}
+    needs: [token, update]
+    if: ${{ always() && (contains(needs.*.result, 'failure') || needs.token.outputs.state == 'expiring') }}
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -140,25 +109,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          STATE: ${{ needs.preflight.outputs.state }}
-          DAYS: ${{ needs.preflight.outputs.days }}
-          EXPIRY: ${{ needs.preflight.outputs.expiry }}
+          STATE: ${{ needs.token.outputs.state }}
+          EXPIRY: ${{ needs.token.outputs.expiry }}
+          TITLE: 'update-flake-lock: weekly lock PRs need attention'
         run: |
           set -uo pipefail
-          title="update-flake-lock: weekly lock PRs need attention"
           case "${STATE}" in
-            expiring) body="FLAKE_LOCK_TOKEN expires in ${DAYS} days (${EXPIRY}). Replace the secret before then, or the weekly lock PRs stop opening." ;;
-            missing)  body="The Actions secret FLAKE_LOCK_TOKEN doesn't exist, so the weekly lock PRs can't open. Create a fine-grained token scoped to ${REPO} with Contents and Pull requests read/write; see the header of .github/workflows/update-flake-lock.yml." ;;
-            invalid)  body="FLAKE_LOCK_TOKEN is expired or revoked. Replace the secret." ;;
-            *)        body="The weekly update-flake-lock run failed after its token check passed. Read the run's log." ;;
+            expiring) body="FLAKE_LOCK_TOKEN expires ${EXPIRY}. Replace the secret before then, or the updates stop." ;;
+            missing)  body="The Actions secret FLAKE_LOCK_TOKEN does not exist, so no update can be opened. It is a fine-grained token for ${REPO} with Contents and Pull requests read and write." ;;
+            refused)  body="FLAKE_LOCK_TOKEN has expired or was revoked. Replace the secret." ;;
+            *)        body="The run failed after the check of the token. Read its log." ;;
           esac
           body="${body}
 
           Run: ${RUN_URL}"
           existing="$(gh issue list --repo "${REPO}" --state open \
-            --search "\"${title}\" in:title" --limit 1 --json number --jq '.[0].number')"
+            --search "\"${TITLE}\" in:title" --limit 1 --json number --jq '.[0].number')"
           if [[ -n "${existing}" ]]; then
             gh issue comment "${existing}" --repo "${REPO}" --body "${body}"
           else
-            gh issue create --repo "${REPO}" --title "${title}" --body "${body}"
+            gh issue create --repo "${REPO}" --title "${TITLE}" --body "${body}"
           fi

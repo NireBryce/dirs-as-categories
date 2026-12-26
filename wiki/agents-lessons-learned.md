@@ -26,7 +26,7 @@ Each entry has these parts:
 
 - **§1** [Evaluating without GitHub tarballs](agents-lessons-learned/1-evaluating-without-github-tarballs.md) — Fetch each locked revision with `git`, and point the inputs at the clones with `--override-input`. Home: the article. Enforced: none.
 - **§10** [Running the linters without the dev shell](agents-lessons-learned/10-running-the-linters-without-the-dev-shell.md) — Build `statix` and `deadnix` from the nixpkgs revision that `dev/flake.lock` pins, and run them before you push. Home: the article. Enforced: `just lint` in CI, after the push.
-- **§11** [The sandbox pushes only its own branch](agents-lessons-learned/11-the-sandbox-pushes-only-its-own-branch.md) — After any push other than the session's branch, confirm it with `git ls-remote origin <ref>` before you say that it happened. Home: the article. Enforced: none.
+- **§11** [A cloud session cannot push a tag or delete a branch](agents-lessons-learned/11-the-sandbox-pushes-only-its-own-branch.md) — After a push of a tag, or a push that deletes a branch, confirm it with `git ls-remote origin <ref>` before you say that it happened. Home: the article. Enforced: none.
 
 ## Before you write a test or a probe tree
 
@@ -36,6 +36,7 @@ Each entry has these parts:
 - **§7** [Comparing two `tryEval` results](agents-lessons-learned/7-comparing-two-tryeval-results.md) — Check that one side succeeds before you compare the two, because two failures are equal. Home: the article. Enforced: none.
 - **§8** [A probe tree follows the convention too](agents-lessons-learned/8-a-probe-tree-follows-the-convention-too.md) — Lay a probe tree out as the example flakes do, one folder per module, and read the error before you blame the change that you are testing. Home: `doc/convention.md`. Enforced: none.
 - **§9** [Test a combination the way a user combines](agents-lessons-learned/9-test-a-combination-the-way-a-user-combines.md) — Write the case that a user would write, and run the same files as a single tree as a control. Home: the article. Enforced: none.
+- **§13** [A flake read by `path:` sees untracked files](agents-lessons-learned/13-a-path-flake-sees-untracked-files.md) — Find out for each recipe whether it reads the tree through git or by `path:`, by running it with an untracked file, and list those that use git for the hook `nix-untracked`. Home: `.helen/config.toml`. Enforced: the hook `nix-untracked`, for the recipes that are listed.
 
 ## Before you change `nix/`
 

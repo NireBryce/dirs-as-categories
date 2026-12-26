@@ -96,7 +96,7 @@ links = """
 scripts = ["git-guard", "nix-untracked"]
 
 # The recipes that evaluate the git tree. `errors`, `bench` and `examples` use `path:`,
-# which reads files that git does not track too.
+# which reads files that git does not track too (§13 in wiki/agents-lessons-learned.md).
 [hooks.nix-untracked]
 recipes = "check preflight schema expected-diff expected-accept update-inputs"
 

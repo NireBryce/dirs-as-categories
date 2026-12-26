@@ -12,7 +12,7 @@ Publishing what is on `main` as `vX.Y.Z`. A release is a pull request
 that renames `## Unreleased` in `CHANGELOG.md`; when it merges,
 `.github/workflows/release.yml` tags the merge commit and publishes the
 GitHub release. Nobody pushes a tag by hand: an agent's sandbox can push
-only its own branch, and the workflow makes tagging part of the merge.
+only branches, and the workflow makes tagging part of the merge.
 
 A release usually names changes that have already landed (skill `ship`).
 When the user asks for a change and its release together, both go in one

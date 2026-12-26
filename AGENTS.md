@@ -133,11 +133,13 @@ format is a change to both repositories.
 | `boyscouting` | small fixes beside a change |
 | `explain-tricky-code` | comments that teach a hard mechanism |
 | `trim-docs` | tightening prose |
-| `plain-prose` | rewording mannered or indirect prose |
+| `plain-prose` | text that is easy to read: before you commit what you wrote, or when asked to rewrite |
 | `new-skill` | writing a skill |
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
-`investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`, `docs-sync` and `ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do not edit a copy: `just helen` fails on it. Put what
+`investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`,
+`plain-prose`, `docs-sync` and `ship` are links to copies of helen's skills in
+`.helen/skills/remote/`. Do not edit a copy: `just helen` fails on it. Put what
 is true only here in `.helen/skills/extensions/<name>.md`, which the skill's
 first step reads.
 

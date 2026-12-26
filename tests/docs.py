@@ -29,6 +29,9 @@ Each check prints what it found wrong and where. The checks:
             tests/examples.sh, so a new example can't ship untested.
 - fixtures: every tests/fixtures/ tree is a tests/errors.json case or named
             in tests/default.nix, so no fixture is silently never evaluated.
+- yaml:     no unquoted value under .github/ holds `: `. YAML does not read
+            the file then, and GitHub leaves out an issue form that it can't
+            read. This looks for that one mistake; it is not a YAML parser.
 """
 import json
 import pathlib
@@ -247,9 +250,36 @@ def check_fixtures():
             problem('tests/fixtures', f'{name} is in no test: add it to tests/errors.json or name it in tests/default.nix')
 
 
+# ── yaml ────────────────────────────────────────────────────────────────────
+# Ported from NireBryce/polymorph's tests/docs.py (2026-12-26).
+def unquoted_colons(text):
+    """The line numbers of the values that need quotes."""
+    found, block_indent = [], None
+    for number, line in enumerate(text.splitlines(), start=1):
+        indent = len(line) - len(line.lstrip())
+        if block_indent is not None and (not line.strip() or indent > block_indent):
+            continue  # the text of a `|` or `>` block can hold anything
+        block_indent = None
+        match = re.match(r'\s*(?:- )*[A-Za-z_][\w-]*:\s+(?P<value>.+)$', line)
+        if not match:
+            continue
+        value = re.sub(r'\s+#.*$', '', match['value']).strip()
+        if re.fullmatch(r'[|>][+-]?', value):
+            block_indent = indent
+        elif value[:1] not in ('"', "'", '[', '{', '#') and re.search(r':(\s|$)', value):
+            found.append(number)
+    return found
+
+
+def check_yaml():
+    for path in sorted((ROOT / '.github').rglob('*.y*ml')):
+        for number in unquoted_colons(path.read_text()):
+            problem(f'{rel(path)}:{number}', 'an unquoted value holds ": ", so YAML does not read the file: quote it')
+
+
 def main():
     for check in (check_skills, check_links, check_errors, check_nix_blocks, check_wiki, check_release, check_tracked,
-                  check_examples, check_fixtures):
+                  check_examples, check_fixtures, check_yaml):
         check()
     for line in problems:
         print(f'FAIL  {line}')

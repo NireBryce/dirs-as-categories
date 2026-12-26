@@ -24,7 +24,7 @@ body:
     id: rung
     attributes:
       label: How far did it get?
-      description: Say what you saw: an evaluation, a build or a run. They are different claims.
+      description: "Say what you saw: an evaluation, a build or a run. They are different claims."
       options:
         - evaluation stops with a dirs-as-categories error
         - evaluation stops with another error (NixOS, Home Manager, flake-parts, Nix)

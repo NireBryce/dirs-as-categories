@@ -59,7 +59,7 @@ just errors          # each error fixture's message (a Nix check can only see th
 just lint            # statix and deadnix over the Nix code, actionlint over the workflows (needs the dev shell)
 just security        # zizmor over the workflows, gitleaks over the history (on demand; not in preflight)
 just links           # lychee over the links in the Markdown (needs the dev shell and the network; not in preflight)
-just docs            # skills listed, links resolve, every error documented and tested, nix blocks parse
+just docs            # skills listed, links resolve, every error documented and tested, nix blocks parse, the YAML under .github/ is readable
 just helen           # the skills shared through helen match their lock file (`just helen sync --update` fetches newer ones; network)
 just schema          # every published graph against doc/format.schema.json (needs the dev shell)
 just bench           # evaluation time at 500 and 2,000 modules; fails when it grows faster than the tree

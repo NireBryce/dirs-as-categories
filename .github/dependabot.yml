@@ -11,10 +11,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    # A release younger than a week isn't proposed: a bad action version
-    # gets a week to burn in public before it can reach a pin here.
+    # A release younger than 10 days isn't proposed, so that somebody can find
+    # a bad version before it reaches a pin here.
     cooldown:
-      default-days: 7
+      default-days: 10
     groups:
       actions:
         patterns: ["*"]

@@ -36,6 +36,10 @@ docs:
 helen command="check" *args:
     python3 .helen/helen.py {{command}} {{args}}
 
+# What is due here: newer files in helen, old dates, open pull requests (skill repo-status; network, or `--offline`)
+repo-status *args:
+    @python3 .helen/skills/remote/repo-status/scripts/repo_status.py {{args}}
+
 # Every published graph the tests build against doc/format.schema.json
 schema:
     python3 tests/schema.py

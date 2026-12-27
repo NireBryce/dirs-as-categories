@@ -33,6 +33,7 @@ use it, and the [CHANGELOG](../CHANGELOG.md) says how.
 | scan the workflows and history for security problems | `just security` |
 | check the links in the Markdown | `just links` |
 | check that the skills shared through helen are unedited | `just helen` |
+| see what is due, such as newer files in helen | `just repo-status` |
 | update one lock file and see whether anything moved | `just update-inputs` |
 | check every published graph against the schema | `just schema` |
 | check evaluation time grows with the tree, not faster | `just bench` |
@@ -45,6 +46,13 @@ git clone https://github.com/NireBryce/dirs-as-categories
 cd dirs-as-categories
 nix develop ./dev     # just, python3, the linters and scanners, nixd
 just preflight
+```
+
+To see in one line after each `git pull` what is due here, such as newer files in helen, turn
+on the git hook. It runs `just repo-status --brief`, and prints nothing when nothing is due:
+
+```sh
+git config core.hooksPath .githooks
 ```
 
 In VS Code, the recommended extension (Nix IDE) uses `nixd` from the

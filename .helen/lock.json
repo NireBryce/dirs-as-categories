@@ -1,17 +1,17 @@
 {
-  "commit": "d9ec31667a8d7908f1124e8f9c22ba521f529240082681af0845fd6aa4414394",
+  "commit": "e41cf74af2e6c650b1911f0ace3d50542ca81e1bc74eb710845c0cb94088ddc9",
   "updated": "2026-12-27",
   "files": {
     "helen.py": "4b03161a574cae641b1048275e622494aaf8dbc059bb0f7c7fb63e20dfb8573e",
-    "skills/remote/boyscouting/SKILL.md": "d29750ca27817fb67c348ad7f0e883136d3800199d2b96833f8ac9d72e865ded",
-    "skills/remote/docs-sync/SKILL.md": "8bfc2b4d2ecac9e2dc205004e92229652e0af2f833c56cf4c163994313828f49",
-    "skills/remote/explain-tricky-code/SKILL.md": "0e7928d7ee69f9c63570978796f7bcf115f5d9689f6c32bec3e0a4a2ceabe0ec",
-    "skills/remote/fact-hygiene/SKILL.md": "88d98a380481b237b4be11da1778f602b71b328be85601197d23892498948180",
-    "skills/remote/git-archaeology/SKILL.md": "ef4164f3a0dca4461ebf5bff39b0f303bd7a33cb06491956e61c9edc177a668b",
+    "skills/remote/boyscouting/SKILL.md": "4a288e63fc149de58f0d6791ce013a523ba4a2ac300ab26ec006e1e7dd409a9c",
+    "skills/remote/docs-sync/SKILL.md": "925c7566b702e896032d0cad77371bc05ce57bfde32a11c546c71cf911aa75bc",
+    "skills/remote/explain-tricky-code/SKILL.md": "c260cc60d52a691e833e5e1dda477edc4881ff7ea45e56892fb20dab1721e317",
+    "skills/remote/fact-hygiene/SKILL.md": "b3082312cd3adcd796ed67433fec20219b3964f3aa821536dd7a375176d83d9c",
+    "skills/remote/git-archaeology/SKILL.md": "9c83f2a469a458c1ed4b7895b4de313a221852a6e7291c9a7b535e59a6107036",
     "skills/remote/git-archaeology/scripts/find_change.py": "477b7b08785d9da7815babe85fc621b83e84d9c5181ef7b89d99ab558864d45a",
     "skills/remote/guards-without-hooks/SKILL.md": "7fc2459f71c41020e4da776f99b07303a7d6edf15d28b93cab85d754556f41dc",
     "skills/remote/guards-without-hooks/scripts/guard_check.py": "33af441e14a393fd394206595e597e612a0a63996d59274f0aa1c51c0002f307",
-    "skills/remote/investigate-bug/SKILL.md": "76e5c5d8c41dccece59f467869d890216a404c68ad5026fe677aace3663c2033",
+    "skills/remote/investigate-bug/SKILL.md": "0f7fc1a402fb5ef263b7620ea604ef074fca0872870862ec166c5dac831d2daa",
     "skills/remote/investigate-bug/scripts/find_records.py": "5936610a487e1b64016b3110d83c810c3be94ab88f713c892d213ed5dab2ed0f",
     "skills/remote/plain-prose/SKILL.md": "6079907459f87be282edda097a2615dec99c6c5b13cea53b84136d30711d5fc1",
     "skills/remote/plain-prose/scripts/comments.py": "b7581587f58e6da6898124e0bc8ca53d7914d7b08c2e29a447516d1917ef31be",
@@ -23,8 +23,8 @@
     "skills/remote/repo-status/scripts/repo_status.py": "c65a808246ea6e431ca7454ebf0308ae73c4f6397558503252a8b51c8c42581b",
     "skills/remote/ship/SKILL.md": "9f5440d06201c39e57fd2269775101e965799ccf597cf227919358ecf39afcbb",
     "skills/remote/ship/scripts/ship.py": "70a368f993ba8a9f996d74423ad621adba94b71be38ccc39643de1ac1ff39163",
-    "skills/remote/trim-docs/SKILL.md": "a4a486bd90072a2e59851f44ace9bd925090c34a847bb4e1cc17e215f534351a",
-    "skills/remote/use-a-worktree/SKILL.md": "dfb36cdbbfda3016883e74a97ba675fcc00e6fae1755c2f75d595e0e01509ffc",
+    "skills/remote/trim-docs/SKILL.md": "e6059be4e792c805e11c6c34278698910a50d9001a1e89d921f52583eefbea95",
+    "skills/remote/use-a-worktree/SKILL.md": "0f7067579cfe1616ea263ebb7b68f1265a304e43e6f4049c7bb0180500207c99",
     "skills/remote/use-a-worktree/scripts/worktree.py": "f10fff342581362012915d69a3d36073fafda1cce2b3c6dc0420e7e9ce71a99f"
   }
 }

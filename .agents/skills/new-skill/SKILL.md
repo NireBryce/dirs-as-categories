@@ -13,7 +13,7 @@ Creating `.agents/skills/<name>/SKILL.md`, or editing an existing skill's
 
 ## The rule
 
-Three places, three jobs:
+Each of these places has one job:
 
 | Where | Holds | Who sees it |
 |---|---|---|
@@ -21,14 +21,14 @@ Three places, three jobs:
 | `when_to_use` (optional) | Short trigger phrases a user or task would actually say -- one line. | Claude Code only, appended to `description` |
 | `## Applies to` (right after the H1) | The full trigger detail: triggers, non-triggers, exceptions. | Anyone who loaded the skill |
 
-The listing a session sees shows only the frontmatter, and that is all it
-has when deciding whether to load a skill: scope caveats in `description`
-read as noise there. Other harnesses ignore `when_to_use`, so nothing may
-live *only* there -- `## Applies to` stays the complete trigger list. The
-body loads in full once the skill fires, so detail there costs nothing.
+A session sees only the frontmatter in the listing when it decides whether to
+load a skill, so leave limits of the scope out of `description`. Other
+harnesses ignore `when_to_use`, so nothing may live *only* there -- `## Applies
+to` stays the complete trigger list. The body loads in full once the skill
+fires, so detail there costs nothing.
 
-- Prefer "How to `<verb>` …" for a procedural skill. A noun phrase like
-  "Known traps in …" reads as scope, not purpose.
+- Prefer "How to `<verb>` …" for a procedural skill. A noun phrase like "Known traps in …" does not
+  say what the skill does.
 - Add `when_to_use` where a missed trigger has cost something (`ship`'s
   bare "push"). Skip it when the description already says it all.
 - Both values are plain YAML scalars: never open with a quote (lead with a

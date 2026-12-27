@@ -42,15 +42,14 @@ include.
 
 ## 3. Reproduce it here when it looks like ours
 
-If the user's tree does what the rules in `doc/convention.md` say it
-shouldn't, or the error is a confusing one dirs-as-categories could have
-raised clearly, rebuild the smallest version of their tree as a fixture
-(`just new-error <name> '<message>'` for an error) and continue with skill
-`investigate-bug`. A confusing error with no dirs-as-categories message is
-a missing error: propose one (skill `propose-issue`).
+If the user's tree does what the rules in `doc/convention.md` say it shouldn't, or the
+error is a confusing one dirs-as-categories could have raised clearly, rebuild the
+smallest version of their tree as a fixture (`just new-error <name> '<message>'` for an
+error) and continue with skill `investigate-bug`. If the error is confusing and has no
+dirs-as-categories message, propose a message for it (skill `propose-issue`).
 
 ## 4. Say what you checked
 
-You don't have their flake: say which advice comes from the message alone
-and which you reproduced. Examples you give use the user's paths; examples you
+You don't have their flake, so say which advice comes only from the message and
+which you reproduced. Examples you give use the user's paths; examples you
 write into this repository use generic names (`doc/style.md`).

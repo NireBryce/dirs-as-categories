@@ -62,7 +62,7 @@ just lint            # statix and deadnix over the Nix code, actionlint over the
 just security        # zizmor over the workflows, gitleaks over the history (on demand; not in preflight)
 just links           # lychee over the links in the Markdown (needs the dev shell and the network; not in preflight)
 just docs            # skills listed, links resolve, every error documented and tested, nix blocks parse, the YAML under .github/ is readable
-just helen           # what helen writes matches its lock files (`just helen sync --update` fetches newer skills; network)
+just helen           # what helen writes matches its lock files (`just helen sync --all --update` fetches newer versions of all of it; network)
 just schema          # every published graph against doc/format.schema.json (needs the dev shell)
 just bench           # evaluation time at 500 and 2,000 modules; fails when it grows faster than the tree
 just preflight       # all of the above -- what CI runs

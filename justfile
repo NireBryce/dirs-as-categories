@@ -32,7 +32,7 @@ update-inputs lock="flake.lock":
 docs:
     python3 tests/docs.py
 
-# The skills shared through github.com/NireBryce/helen match their lock file; `just helen sync --update` fetches newer ones (network)
+# What github.com/NireBryce/helen writes here matches its lock files; `just helen sync --all --update` fetches newer versions of all of it (network)
 helen command="check" *args:
     python3 .helen/helen.py {{command}} {{args}}
 

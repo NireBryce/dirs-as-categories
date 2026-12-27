@@ -7,6 +7,7 @@ bundled = ["lessons-index", "lesson-refs"]
 page = "wiki/agents-lessons-learned.md"
 check-home = true
 
-# The copies of helen's skills show invented lessons as examples.
+# The copies of helen's skills show invented lessons as examples. The hooks and
+# helen.py come from helen too, and cite the lessons of helen by their numbers there.
 [lesson-refs]
-exclude = [".helen/skills/remote/**"]
+exclude = [".helen/skills/remote/**", ".helen/helen.py", ".agents/hooks/**"]

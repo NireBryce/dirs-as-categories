@@ -63,6 +63,7 @@ just security        # zizmor over the workflows, gitleaks over the history (on 
 just links           # lychee over the links in the Markdown (needs the dev shell and the network; not in preflight)
 just docs            # skills listed, links resolve, every error documented and tested, nix blocks parse, the YAML under .github/ is readable
 just helen           # what helen writes matches its lock files (`just helen sync --all --update` fetches newer versions of all of it; network)
+just repo-status     # what is due here: newer files in helen, old dates, open pull requests (network; not in preflight). `--brief` prints one line, or nothing
 just schema          # every published graph against doc/format.schema.json (needs the dev shell)
 just bench           # evaluation time at 500 and 2,000 modules; fails when it grows faster than the tree
 just preflight       # all of the above -- what CI runs
@@ -90,7 +91,8 @@ nix develop ./dev    # a shell with just, python3, the linters and scanners, nix
 | `doc/` | the exact rules (`convention.md`) and format (`format.md`); `style.md` for all docs |
 | `wiki/` | guides: `using-the-flake.md`; `agents-lessons-learned.md` for agents, with an article for each lesson in the folder of that name; `styleguide.md` before adding a page |
 | `.helen/` | what is shared with other repositories through [helen](https://github.com/NireBryce/helen): `config.toml` lists the skills, and has a table each for `actions`, `templates`, `hooks` and `rules`; `skills/extensions/` holds what is true only here |
-| `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard, the warning about untracked `.nix` files, and what runs them in Claude Code (they need `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script. helen writes all but this repository's own skills |
+| `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard, the warning about untracked `.nix` files, the state of the checkout when a session starts, and what runs them in Claude Code (they need `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script. helen writes all but this repository's own skills |
+| `.githooks/` | `post-merge`, which prints one line after a `git pull` when something is due; the session-start hook, or `git config core.hooksPath .githooks`, turns it on |
 | `dev/` | the development shell's own flake (kept out of the main flake's inputs) |
 | `CONTRIBUTING.md` | where a person starts: issues, the contributor wiki page, the code guide |
 | `CHANGELOG.md` | what changed for users, and what breaks; `Unreleased`, then each release |
@@ -137,12 +139,13 @@ format is a change to both repositories.
 | `trim-docs` | tightening prose |
 | `plain-prose` | text that is easy to read: before you commit what you wrote, or when asked to rewrite |
 | `new-skill` | writing a skill |
+| `repo-status` | saying what is due here; also when a line that starts with `repo-status:` appears |
 | `guards-without-hooks` | asking the guard hooks about a command, in a program that does not run them |
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
 `investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`,
-`plain-prose`, `docs-sync`, `guards-without-hooks`, `record-a-lesson` and
-`ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do
+`plain-prose`, `docs-sync`, `guards-without-hooks`, `record-a-lesson`,
+`repo-status` and `ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do
 not edit a copy: `just helen` fails on it. Put what is true only here in
 `.helen/skills/extensions/<name>.md`, which the skill's first step reads.
 

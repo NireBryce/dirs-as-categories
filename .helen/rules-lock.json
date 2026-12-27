@@ -1,6 +1,7 @@
 {
   "source": "helen",
-  "commit": "c30ae3b0219dc011d26393e7a04401ef265917e1617e405025ae8d6ac193f321",
+  "commit": "106b728178bf8599ff715a14346e33084a8c3a3cf5d10ccbe33ee16af891fd68",
+  "updated": "2026-12-27",
   "config": {
     "topics": [
       "nix",

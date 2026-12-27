@@ -13,9 +13,9 @@ and as the last step before saying "done".
 
 ## Run first
 
-1. `git status --short` -- an untracked fixture doesn't exist to the flake.
-2. `just preflight` -- flake check (main fixture, error fixtures,
-   template), every error message, the doc checks, lint.
+1. `git status --short` -- the flake ignores an untracked fixture.
+2. `just preflight` -- flake check (main fixture, error fixtures, example trees),
+   every error message, the doc checks, lint.
 3. If `tests/expected/main.json` changed, `git diff origin/main -- tests/expected/`
    and ask of each line: is this a difference the change meant?
 
@@ -28,8 +28,7 @@ and as the last step before saying "done".
   catch it, but read for it too.
 - **A new behaviour without a fixture**, or a new error without an
   `err-*` tree and a message in `tests/errors.json`.
-- **A check that was never seen failing.** Ask how the author broke it on
-  purpose.
+- **A check that nobody saw fail.** Ask how the author broke it on purpose.
 - **Expected output recorded wholesale**: `tests/expected/main.json` has
   changed lines that the description doesn't explain.
 - **`flake.moduleGraph` changed** without `doc/format.md` and

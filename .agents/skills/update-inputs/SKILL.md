@@ -54,18 +54,17 @@ read the diff and run `just preflight`.
    input update should move nothing. Explain any difference as a finding; never accept it.
 3. **Check that the `lib` functions `nix/` uses still exist**:
    `nix/README.md`'s tables list them.
-4. **Check that a template host still evaluates** when flake-parts or
-   import-tree changed (skill `change-a-rule`, its templates step).
+4. **Check that the hosts of the example flakes still evaluate** when flake-parts or
+   import-tree changed: run `just examples`.
 
 ## The floors
 
-`README.md#requirements` names the oldest Nix, flake-parts and import-tree,
-and CI's `oldest` job tests them. A change that needs something newer
-raises the floor in both, and says so in `CHANGELOG.md` under **Breaks**.
-To find a floor: lock a scratch copy of the repository with
-`--override-input` at a candidate commit, and run `nix flake check` and
-`python3 tests/errors.py`. Restore `flake.lock` from `HEAD` each time,
-not from the index, or the previous step's lock leaks in.
+`README.md#requirements` names the oldest Nix, flake-parts and import-tree, and CI's
+`oldest` job tests them. A change that needs something newer raises the floor in both,
+and says so in `CHANGELOG.md` under **Breaks**. To find a floor: lock a scratch copy of
+the repository with `--override-input` at a candidate commit, and run `nix flake check`
+and `python3 tests/errors.py`. Restore `flake.lock` from `HEAD` each time, not from the
+index, because the index can hold the lock file of the previous step.
 
 ## Then
 

@@ -28,9 +28,10 @@ update-inputs lock="flake.lock":
     git diff --stat {{quote(lock)}}
     just expected-diff
 
-# Mechanical doc checks: skills listed, links resolve, errors documented and tested, nix blocks parse
+# Mechanical doc checks: skills listed, links resolve, errors documented and tested, nix blocks parse, steps of skills that exist
 docs:
     python3 tests/docs.py
+    python3 .agents/checks/step_refs.py
 
 # What github.com/NireBryce/helen writes here matches its lock files; `just helen sync --all --update` fetches newer versions of all of it (network)
 helen command="check" *args:

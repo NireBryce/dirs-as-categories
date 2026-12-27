@@ -61,7 +61,7 @@ just errors          # each error fixture's message (a Nix check can only see th
 just lint            # statix and deadnix over the Nix code, actionlint over the workflows (needs the dev shell)
 just security        # zizmor over the workflows, gitleaks over the history (on demand; not in preflight)
 just links           # lychee over the links in the Markdown (needs the dev shell and the network; not in preflight)
-just docs            # skills listed, links resolve, every error documented and tested, nix blocks parse, the YAML under .github/ is readable
+just docs            # skills listed, links resolve, every error documented and tested, nix blocks parse, the YAML under .github/ is readable, a step of a skill that a page names exists
 just helen           # what helen writes matches its lock files (`just helen sync --all --update` fetches newer versions of all of it; network)
 just repo-status     # what is due here: newer files in helen, old dates, open pull requests (network; not in preflight). `--brief` prints one line, or nothing
 just schema          # every published graph against doc/format.schema.json (needs the dev shell)
@@ -90,8 +90,8 @@ nix develop ./dev    # a shell with just, python3, the linters and scanners, nix
 | `example-flake/` | three example flakes, `default`, `home-manager` and `multi-host`, to read, evaluate and draw (not configurations to switch to, and not `nix flake init` templates); their trees are checked by `just check`, and `just examples` evaluates the hosts each one builds |
 | `doc/` | the exact rules (`convention.md`) and format (`format.md`); `style.md` for all docs |
 | `wiki/` | guides: `using-the-flake.md`; `agents-lessons-learned.md` for agents, with an article for each lesson in the folder of that name; `styleguide.md` before adding a page |
-| `.helen/` | what is shared with other repositories through [helen](https://github.com/NireBryce/helen): `config.toml` lists the skills, and has a table each for `actions`, `templates`, `hooks` and `rules`; `skills/extensions/` holds what is true only here |
-| `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard, the warning about untracked `.nix` files, the state of the checkout when a session starts, and what runs them in Claude Code (they need `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script. helen writes all but this repository's own skills |
+| `.helen/` | what is shared with other repositories through [helen](https://github.com/NireBryce/helen): `config.toml` lists the skills, and has a table each for `actions`, `templates`, `hooks`, `rules` and `checks`; `skills/extensions/` holds what is true only here |
+| `.agents/` | `skills/`; `hooks/` and `settings.json`, the git guard, the warning about untracked `.nix` files, the state of the checkout when a session starts, and what runs them in Claude Code (they need `jq`); `rules/helen/`, which Claude Code reads with a `.nix` file or a script; `checks/step_refs.py`, which `just docs` runs. helen writes all but this repository's own skills |
 | `.githooks/` | `post-merge`, which prints one line after a `git pull` when something is due; the session-start hook, or `git config core.hooksPath .githooks`, turns it on |
 | `dev/` | the development shell's own flake (kept out of the main flake's inputs) |
 | `CONTRIBUTING.md` | where a person starts: issues, the contributor wiki page, the code guide |
@@ -151,5 +151,5 @@ not edit a copy: `just helen` fails on it. Put what is true only here in
 
 `just helen` also fails on an edit to a file that `.helen/*-lock.json` lists.
 Change `.helen/config.toml`, run `just helen <table> compare`, and then `just
-helen <table> sync`, where `<table>` is `actions`, `templates`, `hooks` or
-`rules`.
+helen <table> sync`, where `<table>` is `actions`, `templates`, `hooks`,
+`rules` or `checks`.

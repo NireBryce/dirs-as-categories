@@ -105,3 +105,6 @@ recipes = "check preflight schema expected-diff expected-accept update-inputs"
 
 [rules]
 topics = ["nix", "scripts"]
+
+[checks]
+names = ["step-refs"]

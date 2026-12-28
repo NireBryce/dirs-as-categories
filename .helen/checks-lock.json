@@ -1,7 +1,7 @@
 {
   "source": "helen",
-  "commit": "2eb47457c71b6b1e2df1b1c2796c70dbd1bee1dc1006b6d5b81c2c70e2e6510a",
-  "version": "0.1.0",
+  "commit": "05c687926cc072f399a9a006bdb741d8b5f0be424bf6a27a76f60a3de1e52d62",
+  "version": "0.2.0",
   "updated": "2026-12-28",
   "config": {
     "names": [
@@ -11,7 +11,7 @@
   },
   "pins": {},
   "files": {
-    ".agents/checks/skill_stamps.py": "d7962fa53d968b8c3ce02c82d84cc06164232f4f7fd5186163536e7bcdb76701",
+    ".agents/checks/skill_stamps.py": "cbcaa36905096d99366c1e8b41ead723f08cbd76849e0b59b69046ee511a6af1",
     ".agents/checks/step_refs.py": "42d893747601780ed0f05fa4ea60ccf19c00847750ded8487bd5bd648375115c"
   }
 }

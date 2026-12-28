@@ -46,3 +46,6 @@ and as the last step before saying "done".
 
 "Evaluates", "`nix flake check` passes" and "CI is green" are different
 claims; say which you saw.
+
+_Version: 1_
+_Last modified: 2026-12-27_

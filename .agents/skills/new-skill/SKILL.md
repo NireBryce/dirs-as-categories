@@ -44,4 +44,9 @@ fires, so detail there costs nothing.
   checked.
 - One fact in one place: point to the file that owns a fact rather than
   restating it (skill `docs-sync`).
+- End with the version and the date, which `just stamps update` writes. It adds
+  one to the version of each skill that you changed, once for each branch.
 - Register it: `AGENTS.md`'s skill list names every skill.
+
+_Version: 1_
+_Last modified: 2026-12-28_

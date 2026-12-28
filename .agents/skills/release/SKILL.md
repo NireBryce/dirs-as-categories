@@ -83,3 +83,6 @@ example flake at the tag evaluates" are different claims.
 - Skill `ship`: the pull request, CI and the confirmation.
 - Skill `docs-sync`: a release that changes what a doc says.
 - `CHANGELOG.md`'s introduction: what a version number promises.
+
+_Version: 1_
+_Last modified: 2026-12-27_

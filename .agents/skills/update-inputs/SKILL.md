@@ -71,3 +71,6 @@ index, because the index can hold the lock file of the previous step.
 The commit message names each input's old and new revision and what was
 verified. A behaviour change upstream that reaches users goes in
 `CHANGELOG.md`.
+
+_Version: 1_
+_Last modified: 2026-12-27_

@@ -1,6 +1,6 @@
 # Changing dirs-as-categories
 
-_Last modified: 2026-12-24_
+_Last modified: 2026-12-28_
 
 This page is for someone changing dirs-as-categories itself: fixing a bug,
 adding a rule, improving an error message. It covers the development
@@ -120,7 +120,7 @@ message so it says how to fix the mistake, not only what the mistake is.
 
 ## Before you open a pull request
 
-- `just preflight` passes. CI runs the same recipe on Linux and macOS.
+- `just preflight` passes. CI runs the same recipe on Linux, and on macOS after the merge.
 - For a change an example flake could notice, `just examples` passes too.
 - The pull request fills in the template's sections, including
   **Breaks**.

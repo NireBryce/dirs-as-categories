@@ -12,8 +12,10 @@ jobs:
     strategy:
       matrix:
         # x86_64-linux, aarch64-linux, aarch64-darwin: the flake's checks
-        # run per system, and a runner checks only its own.
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        # run per system, and a runner checks only its own. macOS runs only
+        # after a merge, because GitHub can be out of macOS runners for hours,
+        # and a cancelled job would hold up each pull request (2026-12-28).
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "ubuntu-24.04-arm"]' || '["ubuntu-latest", "ubuntu-24.04-arm", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

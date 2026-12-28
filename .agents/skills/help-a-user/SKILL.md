@@ -53,3 +53,6 @@ dirs-as-categories message, propose a message for it (skill `propose-issue`).
 You don't have their flake, so say which advice comes only from the message and
 which you reproduced. Examples you give use the user's paths; examples you
 write into this repository use generic names (`doc/style.md`).
+
+_Version: 1_
+_Last modified: 2026-12-27_

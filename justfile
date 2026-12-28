@@ -33,6 +33,10 @@ docs:
     python3 tests/docs.py
     python3 .agents/checks/step_refs.py
 
+# Each skill of this repository ends with a version and a date; fails when one changed and its version did not. `just stamps update` sets both
+stamps *args:
+    python3 .agents/checks/skill_stamps.py --base origin/main {{args}}
+
 # What github.com/NireBryce/helen writes here matches its lock files; `just helen sync --all --update` fetches newer versions of all of it (network)
 helen command="check" *args:
     python3 .helen/helen.py {{command}} {{args}}
@@ -66,7 +70,7 @@ release-notes:
     python3 tests/release_notes.py notes
 
 # Everything CI runs
-preflight: check errors docs helen schema bench lint
+preflight: check errors docs stamps helen schema bench lint
 
 # Each example flake's host, evaluated with real nixpkgs and home-manager (network; not in preflight)
 examples:

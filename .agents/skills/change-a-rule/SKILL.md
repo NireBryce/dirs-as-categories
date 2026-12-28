@@ -75,3 +75,6 @@ a new binding a name that says what it holds, a comment with an example
 value when the shape isn't obvious, and split an expression that does
 several things into named steps. A new piece of Nix syntax or a `lib`
 function the code didn't use before goes in `nix/README.md`'s tables.
+
+_Version: 1_
+_Last modified: 2026-10-23_

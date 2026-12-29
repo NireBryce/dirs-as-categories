@@ -50,6 +50,8 @@ fills `flake.modules.<class>.<name>`. It also publishes what it built as
   fetching inputs. Cite a lesson by its number, such as `§3`.
 - **Say which rung you reached**: evaluates, `nix flake check` passes, CI
   is green. Never more than you saw.
+- **After you fix a security issue, suggest a release** to the user (skill
+  `security-release`).
 - **A change that makes a doc stale fixes it in the same change** (skill
   `docs-sync`).
 - **Every skill ends with its version and its date.** Run `just stamps update`
@@ -152,13 +154,14 @@ format is a change to both repositories.
 | `trim-docs` | tightening prose |
 | `plain-prose` | text that is easy to read: before you commit what you wrote, or when asked to rewrite |
 | `new-skill` | writing a skill |
+| `security-release` | suggesting a release after a security fix |
 | `repo-status` | saying what is due here; also when a line that starts with `repo-status:` appears |
 | `guards-without-hooks` | asking the guard hooks about a command, in a program that does not run them |
 
 `use-a-worktree`, `git-archaeology`, `propose-issue`, `boyscouting`,
 `investigate-bug`, `fact-hygiene`, `explain-tricky-code`, `trim-docs`,
 `plain-prose`, `docs-sync`, `guards-without-hooks`, `record-a-lesson`,
-`repo-status` and `ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do
+`repo-status`, `security-release` and `ship` are links to copies of helen's skills in `.helen/skills/remote/`. Do
 not edit a copy: `just helen` fails on it. Put what is true only here in
 `.helen/skills/extensions/<name>.md`, which the skill's first step reads.
 

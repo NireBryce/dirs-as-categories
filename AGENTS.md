@@ -28,6 +28,11 @@ fills `flake.modules.<class>.<name>`. It also publishes what it built as
   only pull requests whose required checks pass. An admin can bypass it;
   an agent never does.
 - **Branching work happens in its own worktree** (skill `use-a-worktree`).
+- **Write each path in a shell command in full**, as in `git -C <path>`. The hook
+  `git-guard` asks the user when it cannot tell which repository a command acts
+  on, and a path in a variable is the usual reason. End a step with `|| exit 1` if
+  a failure has to stop the rest: `set -e` has no effect in Claude Code's Bash
+  tool.
 - **`git add` before `nix eval` or `nix flake check`**: flakes ignore
   untracked files, so a new fixture silently doesn't exist. In Claude Code
   the hook `nix-untracked` warns about it.
